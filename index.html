@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список справ</title>
+  <style>* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 16px;
+  background: #e9eee2; color: #233e31;
+  font: 16px/1.5 Arial, sans-serif;
+}
+main {
+  max-width: 720px; margin: auto; padding: 28px;
+  background: #fffdf5; border-radius: 18px;
+  box-shadow: 0 8px 30px #233e3120;
+}
+header { border-bottom: 1px solid #ccd8c8; margin-bottom: 24px; }
+h1 { margin: 8px 0; font-size: 32px; }
+label { font-weight: bold; }
+.entry, li { display: flex; gap: 12px; align-items: center; }
+input, button { font: inherit; padding: 10px 14px; border-radius: 8px; }
+input { flex: 1; min-width: 0; border: 1px solid #78917e; }
+button { border: 0; background: #315d43; color: white; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid #ad8b39; }
+ul { list-style: none; padding: 0; }
+li { background: #edf3e8; padding: 12px; margin: 10px 0; border-radius: 10px; }
+.task { flex: 1; min-width: 0; text-align: left; overflow-wrap: anywhere;
+  background: transparent; color: #233e31; }
+.completed .task { text-decoration: line-through; color: #53665a; }
+.delete { background: #8b4038; }
+#message { min-height: 24px; color: #8b4038; }
+footer { margin-top: 24px; color: #53665a; font-size: 14px; }
+@media (max-width: 480px) {
+  main { padding: 16px; }
+  .entry { flex-direction: column; align-items: stretch; }
+  li { flex-wrap: wrap; }
+}
+</style>
+  
+</head>
+<body>
+  <main>
+    <header>
+      <p>Лабораторна робота № 5 · ВТ 25</p>
+      <h1>Мій список справ</h1>
+      <p>Додавайте завдання та позначайте виконані справи.</p>
+    </header>
+    <label for="taskInput">Нове завдання</label>
+    <div class="entry">
+      <input id="taskInput" type="text" placeholder="Введіть завдання">
+      <button id="addButton" type="button">Додати</button>
+    </div>
+    <p id="message" role="status"></p>
+    <ul id="taskList"></ul>
+    <footer>Вакуляк Ярослав Олегович</footer>
+  </main>
+<script>const input = document.getElementById('taskInput');
+const addButton = document.getElementById('addButton');
+const list = document.getElementById('taskList');
+const message = document.getElementById('message');
+
+function addTask() {
+  const text = input.value.trim();
+  if (text === '') {
+    message.textContent = 'Введіть текст завдання.';
+    input.focus();
+    return;
+  }
+  const item = document.createElement('li');
+  const task = document.createElement('button');
+  task.type = 'button';
+  task.className = 'task';
+  task.textContent = text;
+  task.setAttribute('aria-pressed', 'false');
+  task.addEventListener('click', function () {
+    const completed = item.classList.toggle('completed');
+    task.setAttribute('aria-pressed', String(completed));
+  });
+  const removeButton = document.createElement('button');
+  removeButton.type = 'button';
+  removeButton.className = 'delete';
+  removeButton.textContent = 'Видалити';
+  removeButton.addEventListener('click', function () {
+    item.remove();
+  });
+  item.appendChild(task);
+  item.appendChild(removeButton);
+  list.appendChild(item);
+  input.value = '';
+  message.textContent = '';
+  input.focus();
+}
+addButton.addEventListener('click', addTask);
+input.addEventListener('keydown', function (event) {
+  if (event.key === 'Enter') addTask();
+});
+</script></body>
+</html>
